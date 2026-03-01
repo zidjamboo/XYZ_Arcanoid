@@ -10,21 +10,30 @@ Arcanoid::RunningGameState::RunningGameState(sf::RenderWindow& window) : window(
         {100.f, 100.f},
         10.f
     );
+    platform = new Platform(
+        {Application::SCREEN_WIDTH / 2.f, 500.f},
+        150.f,
+        20.f,
+        300.f
+    );
 }
 
 Arcanoid::RunningGameState::~RunningGameState()
 {
     delete background;
     delete ball;
+    delete platform;
 }
 
 void Arcanoid::RunningGameState::Update(const float& dt)
 {
     ball->Update(dt);
+    platform->Update(dt);
 }
 
 void Arcanoid::RunningGameState::Draw() const
 {
     background->Draw(window);
     ball->Draw(window);
+    platform->Draw(window);
 }

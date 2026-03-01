@@ -1,5 +1,6 @@
 ﻿#pragma once
 #include "../Actors/Ball.h"
+#include "../Actors/Platform.h"
 #include "../Components/Background.h"
 
 namespace Arcanoid
@@ -23,5 +24,6 @@ namespace Arcanoid
         sf::RenderWindow& window;
         Background* background;
         Ball* ball;
+        Platform* platform;
     };
 }

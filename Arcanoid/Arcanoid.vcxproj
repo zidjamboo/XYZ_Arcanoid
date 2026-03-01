@@ -159,6 +159,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="Actors\Ball.cpp" />
+    <ClCompile Include="Actors\Platform.cpp" />
     <ClCompile Include="Application.cpp" />
     <ClCompile Include="Components\Background.cpp" />
     <ClCompile Include="GameContext.cpp" />
@@ -169,6 +170,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Actors\Ball.h" />
+    <ClInclude Include="Actors\Platform.h" />
     <ClInclude Include="Application.h" />
     <ClInclude Include="Components\Background.h" />
     <ClInclude Include="GameContext.h" />

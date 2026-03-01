@@ -1,7 +1,9 @@
 ﻿#pragma once
+#include <map>
 #include <SFML/Window/Window.hpp>
 
 #include "GameContext.h"
+#include "GameState.h"
 #include "Components/Background.h"
 
 namespace Arcanoid
@@ -9,6 +11,10 @@ namespace Arcanoid
     class Application
     {
     public:
+        const char* GAME_NAME = "Arcanoid";
+        static constexpr unsigned int SCREEN_WIDTH = 800;
+        static constexpr unsigned int SCREEN_HEIGHT = 600;
+
         Application(const Application& application) = delete;
         Application(Application&& application) noexcept = delete;
 
@@ -19,15 +25,12 @@ namespace Arcanoid
         void Run();
 
     private:
-        const char* GAME_NAME = "Arcanoid";
-        static constexpr unsigned int SCREEN_WIDTH = 800;
-        static constexpr unsigned int SCREEN_HEIGHT = 600;
+        Application();
+        ~Application();
 
         sf::RenderWindow* window;
         GameContext* gameContext;
-        Background* background; // TODO: change with game state
-
-        Application();
-        ~Application();
+        GameState* gameState;
+        std::vector<void*>* objects;
     };
 }

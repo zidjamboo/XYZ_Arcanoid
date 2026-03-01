@@ -1,7 +1,10 @@
 ﻿#pragma once
 
-class GameContext
+namespace Arcanoid
 {
-public:
-    
-};
+    class GameContext
+    {
+    public:
+
+    };
+}

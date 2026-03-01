@@ -162,11 +162,16 @@
     <ClCompile Include="Components\Background.cpp" />
     <ClCompile Include="GameContext.cpp" />
     <ClCompile Include="GameMain.cpp" />
+    <ClCompile Include="GameState.cpp" />
+    <ClCompile Include="States\RunningGameState.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Application.h" />
     <ClInclude Include="Components\Background.h" />
     <ClInclude Include="GameContext.h" />
+    <ClInclude Include="GameState.h" />
+    <ClInclude Include="States\RunningGameState.h" />
+    <ClInclude Include="States\State.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

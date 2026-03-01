@@ -1,6 +1,6 @@
 ﻿#include "Background.h"
 
-Background::Background(float sizeX, float sizeY)
+Arcanoid::Background::Background(float sizeX, float sizeY)
 {
     rectangle = new sf::RectangleShape();
     rectangle->setFillColor(sf::Color::Black);
@@ -8,12 +8,12 @@ Background::Background(float sizeX, float sizeY)
     rectangle->setPosition(0, 0);
 }
 
-Background::~Background()
+Arcanoid::Background::~Background()
 {
     delete rectangle;
 }
 
-void Background::Draw(sf::RenderWindow& window) const
+void Arcanoid::Background::Draw(sf::RenderWindow& window) const
 {
     window.draw(*rectangle);
 }

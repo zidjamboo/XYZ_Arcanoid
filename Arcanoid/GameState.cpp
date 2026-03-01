@@ -6,7 +6,7 @@ Arcanoid::GameState::GameState(GameContext& gameContext, RunningGameState& runni
     currentState = State::RUNNIN_GAME;
 }
 
-void Arcanoid::GameState::Update(float dt)
+void Arcanoid::GameState::Update(float& dt)
 {
     if (currentState == State::RUNNIN_GAME)
     {

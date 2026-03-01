@@ -18,7 +18,7 @@ namespace Arcanoid
         GameState& operator=(const GameState& gameState) = delete;
         GameState& operator=(GameState&& gameState) = delete;
 
-        void Update(float dt);
+        void Update(float& dt);
         void Draw() const;
 
     private:

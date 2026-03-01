@@ -1,4 +1,5 @@
 ﻿#pragma once
+#include "../Actors/Ball.h"
 #include "../Components/Background.h"
 
 namespace Arcanoid
@@ -15,11 +16,12 @@ namespace Arcanoid
         RunningGameState& operator=(const RunningGameState& other) = delete;
         RunningGameState& operator=(RunningGameState&& other) noexcept = delete;
 
-        void Update(float dt);
+        void Update(const float& dt);
         void Draw() const;
 
     private:
         sf::RenderWindow& window;
         Background* background;
+        Ball* ball;
     };
 }

@@ -158,18 +158,22 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="Actors\Ball.cpp" />
     <ClCompile Include="Application.cpp" />
     <ClCompile Include="Components\Background.cpp" />
     <ClCompile Include="GameContext.cpp" />
     <ClCompile Include="GameMain.cpp" />
     <ClCompile Include="GameState.cpp" />
+    <ClCompile Include="Math\Vector2D.cpp" />
     <ClCompile Include="States\RunningGameState.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Actors\Ball.h" />
     <ClInclude Include="Application.h" />
     <ClInclude Include="Components\Background.h" />
     <ClInclude Include="GameContext.h" />
     <ClInclude Include="GameState.h" />
+    <ClInclude Include="Math\Vector2D.h" />
     <ClInclude Include="States\RunningGameState.h" />
     <ClInclude Include="States\State.h" />
   </ItemGroup>

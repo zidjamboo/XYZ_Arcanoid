@@ -14,8 +14,10 @@ Arcanoid::Application::Application()
     window = new sf::RenderWindow(sf::VideoMode(SCREEN_WIDTH, SCREEN_HEIGHT), GAME_NAME);
     gameContext = new GameContext();
     objects = new std::vector<void*>();
+
     RunningGameState* runningGameState = new RunningGameState(*window);
     objects->push_back(runningGameState);
+
     gameState = new GameState(*gameContext, *runningGameState);
 }
 
@@ -55,6 +57,7 @@ void Arcanoid::Application::Run()
         deltaTime = currentTime - lastTime;
         lastTime = currentTime;
 
+        gameState->Update(deltaTime);
         gameState->Draw();
         window->display();
     }

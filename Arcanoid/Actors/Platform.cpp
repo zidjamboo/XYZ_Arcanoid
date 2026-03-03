@@ -37,3 +37,18 @@ void Arcanoid::Platform::Draw(sf::RenderWindow& window) const
 {
     window.draw(*shape);
 }
+
+const Vector2D& Arcanoid::Platform::getPosition() const
+{
+    return position;
+}
+
+const float& Arcanoid::Platform::getWidth() const
+{
+    return width;
+}
+
+const float& Arcanoid::Platform::getHeight() const
+{
+    return height;
+}

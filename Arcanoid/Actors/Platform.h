@@ -20,6 +20,10 @@ namespace Arcanoid
         void Update(const float& dt);
         void Draw(sf::RenderWindow& window) const;
 
+        const Vector2D& getPosition() const;
+        const float& getWidth() const;
+        const float& getHeight() const;
+
     private:
         Vector2D position;
         float width, height, velocity;

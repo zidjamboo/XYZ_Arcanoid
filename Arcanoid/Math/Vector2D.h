@@ -16,7 +16,7 @@ public:
     const float& getY() const;
 
     float length() const;
-    Vector2D normilize() const;
+    Vector2D normalize() const;
     float dot(const Vector2D& other) const;
 
     Vector2D operator+(const Vector2D& other) const;

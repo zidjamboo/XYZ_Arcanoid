@@ -29,6 +29,7 @@ void Arcanoid::RunningGameState::Update(const float& dt)
 {
     ball->Update(dt);
     platform->Update(dt);
+    ball->handleCollideWithPlatform(*platform);
 }
 
 void Arcanoid::RunningGameState::Draw() const

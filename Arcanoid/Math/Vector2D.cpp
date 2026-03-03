@@ -21,7 +21,7 @@ float Vector2D::length() const
     return std::sqrt(x * x + y * y);
 }
 
-Vector2D Vector2D::normilize() const
+Vector2D Vector2D::normalize() const
 {
     float len = length();
     if (std::abs(len) < 0.0001)

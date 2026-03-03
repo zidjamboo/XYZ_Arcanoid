@@ -1,4 +1,5 @@
 ﻿#pragma once
+#include "Platform.h"
 #include "../Math/Vector2D.h"
 #include "SFML/Graphics/CircleShape.hpp"
 #include "SFML/Graphics/RenderWindow.hpp"
@@ -20,11 +21,14 @@ namespace Arcanoid
         void Update(const float& dt);
         void Draw(sf::RenderWindow& window) const;
 
+        void handleCollideWithPlatform(const Platform& platform);
     private:
         Vector2D position;
         Vector2D velocity;
         float radius;
 
         sf::CircleShape* shape;
+
+        void reflect(const Vector2D& normal);
     };
 }

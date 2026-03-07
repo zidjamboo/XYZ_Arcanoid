@@ -17,20 +17,10 @@ Arcanoid::Ball::~Ball()
     delete shape;
 }
 
-void Arcanoid::Ball::Update(const float& dt)
+void Arcanoid::Ball::Move(const float& dt)
 {
     position = position + velocity * dt;
     shape->setPosition(position.getX(), position.getY());
-
-    if (position.getX() + 1 - radius <= 0 || position.getX() + radius >= Application::SCREEN_WIDTH)
-    {
-        velocity = {-velocity.getX(), velocity.getY()};
-    }
-
-    if (position.getY() + 1 - radius <= 0 || position.getY() + radius >= Application::SCREEN_HEIGHT)
-    {
-        velocity = {velocity.getX(), -velocity.getY()};
-    }
 }
 
 void Arcanoid::Ball::Draw(sf::RenderWindow& window) const
@@ -38,12 +28,17 @@ void Arcanoid::Ball::Draw(sf::RenderWindow& window) const
     window.draw(*shape);
 }
 
-void Arcanoid::Ball::handleCollideWithPlatform(const Platform& platform)
+void Arcanoid::Ball::handleCollideWithAbstractRectangle(AbstractRectangle& actor)
 {
-    float left = platform.getPosition().getX() - platform.getWidth() / 2;
-    float right = platform.getPosition().getX() + platform.getWidth() / 2;
-    float top = platform.getPosition().getY() - platform.getHeight() / 2;
-    float bottom = platform.getPosition().getY() + platform.getHeight() / 2;
+    if (!actor.IsEnabled())
+    {
+        return;
+    }
+
+    float left = actor.GetPosition().getX() - actor.GetWidth() / 2;
+    float right = actor.GetPosition().getX() + actor.GetWidth() / 2;
+    float top = actor.GetPosition().getY() - actor.GetHeight() / 2;
+    float bottom = actor.GetPosition().getY() + actor.GetHeight() / 2;
 
     float closestX = std::max(left, std::min(position.getX(), right));
     float closestY = std::max(top, std::min(position.getY(), bottom));
@@ -66,6 +61,21 @@ void Arcanoid::Ball::handleCollideWithPlatform(const Platform& platform)
 
     reflect(normal);
     position = position + normal;
+
+    actor.OnColission();
+}
+
+void Arcanoid::Ball::handleCollideWithWalls()
+{
+    if (position.getX() + 1 - radius <= 0 || position.getX() + radius >= Application::SCREEN_WIDTH)
+    {
+        velocity = {-velocity.getX(), velocity.getY()};
+    }
+
+    if (position.getY() + 1 - radius <= 0 || position.getY() + radius >= Application::SCREEN_HEIGHT)
+    {
+        velocity = {velocity.getX(), -velocity.getY()};
+    }
 }
 
 void Arcanoid::Ball::reflect(const Vector2D& normal)

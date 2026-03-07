@@ -158,26 +158,133 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="Actors\AbstractRectangle.cpp" />
+    <ClCompile Include="Actors\Block.cpp" />
     <ClCompile Include="Actors\Ball.cpp" />
     <ClCompile Include="Actors\Platform.cpp" />
     <ClCompile Include="Application.cpp" />
+    <ClCompile Include="Components\AbstractMenu.cpp" />
     <ClCompile Include="Components\Background.cpp" />
+    <ClCompile Include="Components\Fonts.cpp" />
+    <ClCompile Include="Components\MainMenu.cpp" />
+    <ClCompile Include="Components\MenuItem.cpp" />
+    <ClCompile Include="Components\RestartGameMenu.cpp" />
     <ClCompile Include="GameContext.cpp" />
     <ClCompile Include="GameMain.cpp" />
-    <ClCompile Include="GameState.cpp" />
     <ClCompile Include="Math\Vector2D.cpp" />
+    <ClCompile Include="States\AbstractGameFinishState.cpp" />
+    <ClCompile Include="States\AbstractState.cpp" />
+    <ClCompile Include="States\GameState.cpp">
+      <RuntimeLibrary>MultiThreadedDebugDll</RuntimeLibrary>
+      <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
+      <Optimization>Disabled</Optimization>
+      <SupportJustMyCode>true</SupportJustMyCode>
+      <AssemblerOutput>NoListing</AssemblerOutput>
+      <AssemblerListingLocation>D:\Development\XYZ\Lessons\Arcanoid\Arcanoid\\x64\Debug\</AssemblerListingLocation>
+      <UndefineAllPreprocessorDefinitions>false</UndefineAllPreprocessorDefinitions>
+      <BrowseInformation>false</BrowseInformation>
+      <BrowseInformationFile>D:\Development\XYZ\Lessons\Arcanoid\Arcanoid\\x64\Debug\</BrowseInformationFile>
+      <CompileAs>Default</CompileAs>
+      <UseDynamicDebugging>false</UseDynamicDebugging>
+      <ConformanceMode>true</ConformanceMode>
+      <DiagnosticsFormat>Column</DiagnosticsFormat>
+      <DisableLanguageExtensions>false</DisableLanguageExtensions>
+      <ErrorReporting>Prompt</ErrorReporting>
+      <ExpandAttributedSource>false</ExpandAttributedSource>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <EnableASAN>false</EnableASAN>
+      <EnableFuzzer>false</EnableFuzzer>
+      <EnableFiberSafeOptimizations>false</EnableFiberSafeOptimizations>
+      <EnableEnhancedInstructionSet>NotSet</EnableEnhancedInstructionSet>
+      <EnableVectorLength>NotSet</EnableVectorLength>
+      <FloatingPointModel>Precise</FloatingPointModel>
+      <ForceConformanceInForLoopScope>true</ForceConformanceInForLoopScope>
+      <GenerateModuleDependencies>false</GenerateModuleDependencies>
+      <GenerateSourceDependencies>false</GenerateSourceDependencies>
+      <GenerateXMLDocumentationFiles>false</GenerateXMLDocumentationFiles>
+      <InlineFunctionExpansion>Default</InlineFunctionExpansion>
+      <IntrinsicFunctions>false</IntrinsicFunctions>
+      <IgnoreStandardIncludePath>false</IgnoreStandardIncludePath>
+      <LanguageStandard>Default</LanguageStandard>
+      <LanguageStandard_C>Default</LanguageStandard_C>
+      <MinimalRebuild>false</MinimalRebuild>
+      <ModuleDependenciesFile>D:\Development\XYZ\Lessons\Arcanoid\Arcanoid\\x64\Debug\</ModuleDependenciesFile>
+      <ModuleOutputFile>D:\Development\XYZ\Lessons\Arcanoid\Arcanoid\\x64\Debug\</ModuleOutputFile>
+      <OmitDefaultLibName>false</OmitDefaultLibName>
+      <FavorSizeOrSpeed>Neither</FavorSizeOrSpeed>
+      <WholeProgramOptimization>false</WholeProgramOptimization>
+      <ObjectFileName>D:\Development\XYZ\Lessons\Arcanoid\Arcanoid\\x64\Debug\</ObjectFileName>
+      <CallingConvention>Cdecl</CallingConvention>
+      <ProgramDataBaseFileName>D:\Development\XYZ\Lessons\Arcanoid\Arcanoid\\x64\Debug\vc143.pdb</ProgramDataBaseFileName>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <PrecompiledHeaderFile>stdafx.h</PrecompiledHeaderFile>
+      <PrecompiledHeaderOutputFile>D:\Development\XYZ\Lessons\Arcanoid\Arcanoid\\x64\Debug\Arcanoid.pch</PrecompiledHeaderOutputFile>
+      <PreprocessToFile>false</PreprocessToFile>
+      <PreprocessKeepComments>false</PreprocessKeepComments>
+      <PreprocessSuppressLineNumbers>false</PreprocessSuppressLineNumbers>
+      <RemoveUnreferencedCodeData>true</RemoveUnreferencedCodeData>
+      <ScanSourceForModuleDependencies>false</ScanSourceForModuleDependencies>
+      <ShowIncludes>false</ShowIncludes>
+      <SourceDependenciesFile>D:\Development\XYZ\Lessons\Arcanoid\Arcanoid\\x64\Debug\</SourceDependenciesFile>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+      <BufferSecurityCheck>true</BufferSecurityCheck>
+      <SmallerTypeCheck>false</SmallerTypeCheck>
+      <SpectreMitigation>false</SpectreMitigation>
+      <StructMemberAlignment>Default</StructMemberAlignment>
+      <TrackerLogDirectory>D:\Development\XYZ\Lessons\Arcanoid\Arcanoid\\x64\Debug\Arcanoid.tlog\</TrackerLogDirectory>
+      <TranslateIncludes>false</TranslateIncludes>
+      <MinimalRebuildFromTracking>true</MinimalRebuildFromTracking>
+      <TreatWarningAsError>false</TreatWarningAsError>
+      <TreatWChar_tAsBuiltInType>true</TreatWChar_tAsBuiltInType>
+      <UseFullPaths>true</UseFullPaths>
+      <WarningLevel>Level3</WarningLevel>
+      <XMLDocumentationFileName>D:\Development\XYZ\Lessons\Arcanoid\Arcanoid\\x64\Debug\</XMLDocumentationFileName>
+      <DebugInformationFormat>EditAndContinue</DebugInformationFormat>
+      <IntelJCCErratum>false</IntelJCCErratum>
+      <BuildStlModules>false</BuildStlModules>
+      <TreatAngleIncludeAsExternal>false</TreatAngleIncludeAsExternal>
+      <ExternalWarningLevel>InheritWarningLevel</ExternalWarningLevel>
+      <TreatExternalTemplatesAsInternal>true</TreatExternalTemplatesAsInternal>
+      <DisableAnalyzeExternal>false</DisableAnalyzeExternal>
+      <PreprocessorDefinitions>SFML_STATIC;_DEBUG;_CONSOLE;_UNICODE;UNICODE;</PreprocessorDefinitions>
+      <SDLCheck>true</SDLCheck>
+      <AdditionalIncludeDirectories>D:\Development\XYZ\Lessons\Arcanoid\\SFML\SFML-2.5.1\include;</AdditionalIncludeDirectories>
+      <LinkCompiled>true</LinkCompiled>
+    </ClCompile>
+    <ClCompile Include="States\LoseGameFinishState.cpp" />
+    <ClCompile Include="States\MainMenuState.cpp" />
     <ClCompile Include="States\RunningGameState.cpp" />
+    <ClCompile Include="States\WinGameFinishState.cpp" />
+    <ClCompile Include="Utils\KeyboardHelper.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Actors\AbstractRectangle.h" />
+    <ClInclude Include="Actors\Block.h" />
+    <ClInclude Include="Actors\IMovable.h" />
     <ClInclude Include="Actors\Ball.h" />
     <ClInclude Include="Actors\Platform.h" />
     <ClInclude Include="Application.h" />
+    <ClInclude Include="Components\AbstractMenu.h" />
     <ClInclude Include="Components\Background.h" />
+    <ClInclude Include="Components\Fonts.h" />
+    <ClInclude Include="Components\MainMenu.h" />
+    <ClInclude Include="Components\MenuItem.h" />
+    <ClInclude Include="Components\RestartGameMenu.h" />
     <ClInclude Include="GameContext.h" />
-    <ClInclude Include="GameState.h" />
+    <ClInclude Include="IDrawable.h" />
+    <ClInclude Include="IUpdatable.h" />
     <ClInclude Include="Math\Vector2D.h" />
+    <ClInclude Include="Object.h" />
+    <ClInclude Include="States\AbstractGameFinishState.h" />
+    <ClInclude Include="States\AbstractState.h" />
+    <ClInclude Include="States\GameState.h" />
+    <ClInclude Include="States\LoseGameFinishState.h" />
+    <ClInclude Include="States\MainMenuState.h" />
     <ClInclude Include="States\RunningGameState.h" />
     <ClInclude Include="States\State.h" />
+    <ClInclude Include="States\IStateObject.h" />
+    <ClInclude Include="States\WinGameFinishState.h" />
+    <ClInclude Include="Utils\KeyboardHelper.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

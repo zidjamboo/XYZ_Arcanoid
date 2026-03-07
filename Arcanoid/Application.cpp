@@ -1,7 +1,18 @@
 ﻿#include "Application.h"
 
+#include <unordered_map>
 #include <SFML/System/Sleep.hpp>
 #include <SFML/Window/Event.hpp>
+
+#include "SFML/Graphics/RenderWindow.hpp"
+#include "States/RunningGameState.h"
+#include "States/WinGameFinishState.h"
+#include "Utils/KeyboardHelper.h"
+
+namespace Arcanoid
+{
+    class RunningGameState;
+}
 
 Arcanoid::Application& Arcanoid::Application::GetInstance()
 {
@@ -13,12 +24,9 @@ Arcanoid::Application::Application()
 {
     window = new sf::RenderWindow(sf::VideoMode(SCREEN_WIDTH, SCREEN_HEIGHT), GAME_NAME);
     gameContext = new GameContext();
-    objects = new std::vector<void*>();
+    objects = new std::vector<Object*>();
 
-    RunningGameState* runningGameState = new RunningGameState(*window);
-    objects->push_back(runningGameState);
-
-    gameState = new GameState(*gameContext, *runningGameState);
+    gameState = new GameState();
 }
 
 Arcanoid::Application::~Application()
@@ -58,7 +66,23 @@ void Arcanoid::Application::Run()
         lastTime = currentTime;
 
         gameState->Update(deltaTime);
-        gameState->Draw();
+        gameState->Draw(*window);
         window->display();
+        HandleKeysUnpress();
     }
+}
+
+void Arcanoid::Application::Exit()
+{
+    window->close();
+}
+
+Arcanoid::GameContext& Arcanoid::Application::GetGameContext() const
+{
+    return *gameContext;
+}
+
+Arcanoid::GameState& Arcanoid::Application::GetGameState() const
+{
+    return *gameState;
 }

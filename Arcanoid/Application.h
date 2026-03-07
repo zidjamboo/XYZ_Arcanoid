@@ -1,13 +1,18 @@
 ﻿#pragma once
-#include <map>
 #include <SFML/Window/Window.hpp>
 
 #include "GameContext.h"
-#include "GameState.h"
-#include "Components/Background.h"
+#include "States/GameState.h"
+
+namespace sf
+{
+    class RenderWindow;
+}
 
 namespace Arcanoid
 {
+    class Object;
+
     class Application
     {
     public:
@@ -23,6 +28,10 @@ namespace Arcanoid
 
         static Application& GetInstance();
         void Run();
+        void Exit();
+
+        GameContext& GetGameContext() const;
+        GameState& GetGameState() const;
 
     private:
         Application();
@@ -31,6 +40,6 @@ namespace Arcanoid
         sf::RenderWindow* window;
         GameContext* gameContext;
         GameState* gameState;
-        std::vector<void*>* objects;
+        std::vector<Object*>* objects;
     };
 }
